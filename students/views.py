@@ -9,7 +9,7 @@ def search(request):
     context = {"message": "Öğrenci numarası giriniz.", "student": None}
 
     student_no = request.GET.get("student_no")
-    if student_no is not None:
+    if student_no:
         student = find_student(STUDENTS, student_no)
         if student is not None:
             context = {"message": "Öğrenci bulundu.", "student": student}
