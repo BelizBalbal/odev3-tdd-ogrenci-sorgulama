@@ -30,3 +30,7 @@ def test_s5_leading_zero_is_part_of_the_number():
         "student_no": "02026004",
         "full_name": "Oğuz Eren",
     }
+
+
+def test_s6_empty_query_returns_none():
+    assert find_student(STUDENTS, "") is None
