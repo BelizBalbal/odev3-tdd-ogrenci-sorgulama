@@ -86,3 +86,19 @@ def test_s1_page_has_no_result_card(client):
 
     assert response.status_code == 200
     assert element_by_id(parse_page(response), "student-result") is None
+
+
+def assert_result_card(response, student_no, full_name):
+    assert response.status_code == 200
+    elements = parse_page(response)
+
+    assert element_by_id(elements, "student-result") is not None
+    assert element_by_id(elements, "result-student-no")["text"].strip() == student_no
+    assert element_by_id(elements, "result-full-name")["text"].strip() == full_name
+    assert element_by_id(elements, "search-message")["text"].strip() == "Öğrenci bulundu."
+
+
+def test_s2_query_shows_ada_deniz(client):
+    response = client.get("/", {"student_no": "20260001"})
+
+    assert_result_card(response, "20260001", "Ada Deniz")
