@@ -1,7 +1,44 @@
-"""Hazır ilk adım: S1'in yalnızca sayfa başlığı beklentisi.
+"""Görünüm testleri: tarayıcı açmadan Django yanıtlarını denetler.
 
-S1'in diğer kontrollerini ve sonraki senaryoların testlerini siz ekleyiniz.
+Sayfa stdlib HTMLParser ile ayrıştırılır; böylece kontroller öznitelik
+sırasına veya yerleşime değil, README'deki ortak kimliklere dayanır.
 """
+from html.parser import HTMLParser
+
+
+class _ElementCollector(HTMLParser):
+    """Yanıttaki öğeleri etiket adı ve öznitelikleriyle toplar."""
+
+    def __init__(self):
+        super().__init__()
+        self.elements = []
+        self._open = []
+
+    def handle_starttag(self, tag, attrs):
+        element = {"tag": tag, "attrs": dict(attrs), "text": ""}
+        self.elements.append(element)
+        self._open.append(element)
+
+    def handle_endtag(self, tag):
+        for index in range(len(self._open) - 1, -1, -1):
+            if self._open[index]["tag"] == tag:
+                del self._open[index:]
+                break
+
+    def handle_data(self, data):
+        for element in self._open:
+            element["text"] += data
+
+
+def parse_page(response):
+    collector = _ElementCollector()
+    collector.feed(response.content.decode("utf-8"))
+    return collector.elements
+
+
+def element_by_id(elements, element_id):
+    matches = [e for e in elements if e["attrs"].get("id") == element_id]
+    return matches[0] if matches else None
 
 
 def test_s1_page_heading(client):
@@ -9,3 +46,43 @@ def test_s1_page_heading(client):
 
     assert response.status_code == 200
     assert "Öğrenci Sorgulama" in response.content.decode("utf-8")
+
+
+def test_s1_page_has_get_search_form(client):
+    elements = parse_page(client.get("/"))
+
+    forms = [e for e in elements if e["tag"] == "form"]
+    assert len(forms) == 1
+    assert forms[0]["attrs"].get("method", "get").lower() == "get"
+
+
+def test_s1_page_has_student_no_input(client):
+    elements = parse_page(client.get("/"))
+
+    student_input = element_by_id(elements, "student-no")
+    assert student_input is not None
+    assert student_input["tag"] == "input"
+    assert student_input["attrs"].get("name") == "student_no"
+    assert student_input["attrs"].get("type") == "text"
+    assert "required" not in student_input["attrs"]
+
+
+def test_s1_page_has_search_button(client):
+    elements = parse_page(client.get("/"))
+
+    assert element_by_id(elements, "search-button") is not None
+
+
+def test_s1_page_shows_guidance_message(client):
+    elements = parse_page(client.get("/"))
+
+    message = element_by_id(elements, "search-message")
+    assert message is not None
+    assert message["text"].strip() == "Öğrenci numarası giriniz."
+
+
+def test_s1_page_has_no_result_card(client):
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert element_by_id(parse_page(response), "student-result") is None
