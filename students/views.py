@@ -8,7 +8,7 @@ def search(request):
     """Numara sorgusunu yürütür ve sonucu şablona aktarır."""
     context = {"message": "Öğrenci numarası giriniz.", "student": None}
 
-    student_no = request.GET.get("student_no")
+    student_no = request.GET.get("student_no", "").strip()
     if student_no:
         student = find_student(STUDENTS, student_no)
         if student is not None:
