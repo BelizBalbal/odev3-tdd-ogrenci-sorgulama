@@ -102,3 +102,9 @@ def test_s2_query_shows_ada_deniz(client):
     response = client.get("/", {"student_no": "20260001"})
 
     assert_result_card(response, "20260001", "Ada Deniz")
+
+
+def test_s3_query_shows_ege_kaya(client):
+    response = client.get("/", {"student_no": "20260002"})
+
+    assert_result_card(response, "20260002", "Ege Kaya")
