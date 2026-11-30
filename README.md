@@ -1,5 +1,27 @@
 # Ödev 3 — Hazır Projeden TDD ile Öğrenci Sorgulamaya
 
+## Çalıştırma (teslim)
+
+Depo: https://github.com/BelizBalbal/odev3-tdd-ogrenci-sorgulama ·
+Gereksinim: Python 3.12, Google Chrome. Komutlar proje ana dizininde (Windows PowerShell):
+
+```bash
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+**Terminal 1 — uygulama:** `python manage.py runserver 127.0.0.1:8000`, ardından
+tarayıcıda http://127.0.0.1:8000/ açılır.
+
+**Terminal 2 — testler** (sanal ortam etkin, Terminal 1'deki sunucu açıkken):
+`python -m pytest -v` (tüm testler) veya `python -m pytest -m "not browser" -v`
+(sunucu gerektirmeyen birim ve görünüm testleri).
+
+Ek senaryo (E1): numaranın çevresindeki boşluklar yok sayılır; yalnız boşluk girmek
+boş sorgu sayılır. Senaryo/test/commit eşleşmeleri `RAPOR_TABLOLARI.md` içindedir.
+Aşağıdaki bölümler ödevle verilen özgün açıklamadır.
+
 Bu hazır Django projesi `/` adresinde **Başlangıç sayfası** başlığını gösterir;
 arama işlevi eksiktir. Proje, önce testler yazılarak S1–S8 senaryoları ve grubun
 seçtiği bir ek senaryo üzerinden geliştirilir.
