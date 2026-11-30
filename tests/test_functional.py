@@ -94,3 +94,29 @@ class StudentSearchFunctionalTests(unittest.TestCase):
             self.browser.find_element(By.ID, "search-message").text, "Öğrenci bulunamadı."
         )
         self.assertEqual(self.browser.find_elements(By.ID, "student-result"), [])
+
+    def assert_shown_student(self, student_no, full_name):
+        self.assertEqual(
+            self.browser.find_element(By.ID, "search-message").text, "Öğrenci bulundu."
+        )
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-student-no").text, student_no
+        )
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-full-name").text, full_name
+        )
+
+    def test_s7_consecutive_queries_update_result_in_same_flow(self):
+        self.browser.get(self.base_url + "/")
+
+        self.search("20260001")
+        self.assert_shown_student("20260001", "Ada Deniz")
+
+        self.search("20260002")
+        self.assert_shown_student("20260002", "Ege Kaya")
+
+        self.search("99999999")
+        self.assertEqual(
+            self.browser.find_element(By.ID, "search-message").text, "Öğrenci bulunamadı."
+        )
+        self.assertEqual(self.browser.find_elements(By.ID, "student-result"), [])
