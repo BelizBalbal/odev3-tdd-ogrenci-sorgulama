@@ -1,6 +1,6 @@
 # Rapor Tabloları
 
-Grup numarası: [Grup]  
+Grup numarası: 7  
 Public GitHub deposu: https://github.com/BelizBalbal/odev3-tdd-ogrenci-sorgulama  
 Ortam: Windows 11, Python 3.12.10, Django 5.2.19, pytest 8.4.2, pytest-django 4.14.0, selenium 4.52.0, Google Chrome 158.0.8127.88 (headless)  
 Son test komutu: `python -m pytest -v` (Terminal 1'de `python manage.py runserver 127.0.0.1:8000` açıkken)
@@ -42,7 +42,10 @@ Son toplu çalıştırma: **26 passed** (12 görünüm, 9 birim, 5 tarayıcı te
 | Arda Kundak | 230229060 | ardakndk66 | S7 ardışık sorgu Selenium akışı; S8 kaynak verinin korunması testleri ve kaydın kopyasının döndürülmesi | [dfcd27e](https://github.com/BelizBalbal/odev3-tdd-ogrenci-sorgulama/commit/dfcd27e), [8639b3a](https://github.com/BelizBalbal/odev3-tdd-ogrenci-sorgulama/commit/8639b3a), [415958a](https://github.com/BelizBalbal/odev3-tdd-ogrenci-sorgulama/commit/415958a) |
 | Halil İbrahim Şamlı | 230229035 | Halilibrahimsml | E1 boşluk temizleme testleri ve view değişikliği; tarayıcı yardımcı metodunun sayfa yüklenmesini beklemesi; rapor tabloları ve çalıştırma README'si | [af9bf5d](https://github.com/BelizBalbal/odev3-tdd-ogrenci-sorgulama/commit/af9bf5d), [b67a08c](https://github.com/BelizBalbal/odev3-tdd-ogrenci-sorgulama/commit/b67a08c) |
 
-Eşli çalışma rolleri: [Kod incelemesini kimin kimin için yaptığını gerçek duruma göre yazınız.]
+Eşli çalışma rolleri: Her parçayı geliştiren üye testleri ve kodu yazdı; zincirdeki bir sonraki
+üye o parçanın kod incelemesini yaptı: Beliz'in S1 parçasını Azra, Azra'nın S2–S3 parçasını
+Hatice, Hatice'nin S4–S6 parçasını Arda, Arda'nın S7–S8 parçasını Halil, Halil'in E1 ve rapor
+parçasını Beliz inceledi.
 
 Tablolar bir uygulama görüntüsü, bir RED–GREEN karşılaştırması ve son toplu test
 çıktısıyla desteklenir.
