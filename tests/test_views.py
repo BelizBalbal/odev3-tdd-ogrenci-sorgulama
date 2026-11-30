@@ -108,3 +108,12 @@ def test_s3_query_shows_ege_kaya(client):
     response = client.get("/", {"student_no": "20260002"})
 
     assert_result_card(response, "20260002", "Ege Kaya")
+
+
+def test_s4_unknown_number_shows_not_found_without_card(client):
+    response = client.get("/", {"student_no": "99999999"})
+
+    assert response.status_code == 200
+    elements = parse_page(response)
+    assert element_by_id(elements, "search-message")["text"].strip() == "Öğrenci bulunamadı."
+    assert element_by_id(elements, "student-result") is None

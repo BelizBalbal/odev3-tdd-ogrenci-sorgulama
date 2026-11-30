@@ -84,3 +84,13 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.assertEqual(
             self.browser.find_element(By.ID, "result-full-name").text, "Ada Deniz"
         )
+
+    def test_s4_user_sees_not_found_for_unknown_number(self):
+        self.browser.get(self.base_url + "/")
+
+        self.search("99999999")
+
+        self.assertEqual(
+            self.browser.find_element(By.ID, "search-message").text, "Öğrenci bulunamadı."
+        )
+        self.assertEqual(self.browser.find_elements(By.ID, "student-result"), [])
