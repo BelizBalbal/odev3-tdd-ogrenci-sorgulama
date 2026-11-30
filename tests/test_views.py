@@ -129,3 +129,21 @@ def test_s6_empty_query_shows_guidance_without_card(client):
         == "Öğrenci numarası giriniz."
     )
     assert element_by_id(elements, "student-result") is None
+
+
+def test_e1_surrounding_spaces_are_ignored(client):
+    response = client.get("/", {"student_no": "  20260001  "})
+
+    assert_result_card(response, "20260001", "Ada Deniz")
+
+
+def test_e1_only_spaces_counts_as_empty_query(client):
+    response = client.get("/", {"student_no": "   "})
+
+    assert response.status_code == 200
+    elements = parse_page(response)
+    assert (
+        element_by_id(elements, "search-message")["text"].strip()
+        == "Öğrenci numarası giriniz."
+    )
+    assert element_by_id(elements, "student-result") is None

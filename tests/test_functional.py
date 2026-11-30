@@ -66,6 +66,10 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         student_input.send_keys(student_no)
         self.browser.find_element(By.ID, "search-button").click()
         self.wait.until(EC.staleness_of(old_page))
+        self.wait.until(
+            lambda browser: browser.execute_script("return document.readyState")
+            == "complete"
+        )
         self.wait.until(EC.presence_of_element_located((By.ID, "search-message")))
 
     def test_s2_user_finds_student_from_initial_page(self):
@@ -105,6 +109,13 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.assertEqual(
             self.browser.find_element(By.ID, "result-full-name").text, full_name
         )
+
+    def test_e1_user_finds_student_with_surrounding_spaces(self):
+        self.browser.get(self.base_url + "/")
+
+        self.search("  20260002  ")
+
+        self.assert_shown_student("20260002", "Ege Kaya")
 
     def test_s7_consecutive_queries_update_result_in_same_flow(self):
         self.browser.get(self.base_url + "/")
