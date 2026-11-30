@@ -17,3 +17,16 @@ def test_s3_finds_second_student_not_fixed_to_first():
 
 def test_s4_unknown_number_returns_none():
     assert find_student(STUDENTS, "99999999") is None
+
+
+def test_s5_partial_number_does_not_match():
+    assert find_student(STUDENTS, "2026") is None
+    assert find_student(STUDENTS, "0001") is None
+
+
+def test_s5_leading_zero_is_part_of_the_number():
+    assert find_student(STUDENTS, "2026004") is None
+    assert find_student(STUDENTS, "02026004") == {
+        "student_no": "02026004",
+        "full_name": "Oğuz Eren",
+    }
